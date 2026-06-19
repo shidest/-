@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Угадай число · Рекорды</title>
+    <link rel="stylesheet" href="CSS.css">
+</head>
+<body>
+<div class="game-container" id="app">
+    <h1>
+        🎯 Угадай число
+        <small>рекорды</small>
+    </h1>
+
+    <div class="card">
+        <div class="flex-row">
+            <label for="playerName">👤 Имя</label>
+            <input type="text" id="playerName" placeholder="Ваше имя" value="Игрок" />
+        </div>
+
+        <div class="flex-row mt-2">
+            <label for="guessInput">🔢 Число</label>
+            <input type="number" id="guessInput" placeholder="от 1 до 100" min="1" max="100" />
+            <button class="btn btn-primary" id="guessBtn">Угадать</button>
+            <button class="btn btn-outline" id="newGameBtn">🔄 Новая игра</button>
+        </div>
+
+        <div class="hint-box" id="hintBox">
+            <span>💡</span> Введите число и нажмите «Угадать»
+        </div>
+
+        <div class="flex-between text-small">
+            <span>🎲 Диапазон: <strong>1 – 100</strong></span>
+            <span>Попытки: <strong id="attemptCounter">0</strong></span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="flex-between">
+            <span style="color:#e2e8f0; font-weight: 400;">🏆 Топ-10 рекордов</span>
+            <button class="btn btn-danger" id="clearRecordsBtn" style="padding: 6px 18px; font-size:0.8rem;">🗑️ Очистить</button>
+        </div>
+        <div id="recordsContainer">
+            <table class="records-table" id="recordsTable">
+                <thead>
+                    <tr><th>#</th><th>Игрок</th><th>Попытки</th></tr>
+                </thead>
+                <tbody id="recordsBody">
+                    <tr><td colspan="3" class="empty-records">Нет рекордов. Сыграйте первую партию!</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
+```
